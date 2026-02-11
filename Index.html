@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #fbd3e9, #c8d9f0);
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ❤️ HEARTS ❤️ */
+.heart {
+  position: absolute;
+  font-size: 28px;              /* medium-large size */
+  color: #e63946;               /* red */
+  animation: floatUp 7s linear infinite;
+  text-shadow: 0 0 8px rgba(230, 57, 70, 0.7);
+  opacity: 0.9;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(110vh) scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* 💎 Card */
+.card {
+  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 22px;
+  box-shadow: 0 25px 40px rgba(0,0,0,0.15);
+  padding: 30px;
+  width: 88%;
+  max-width: 420px;
+  margin: 120px auto;
+  text-align: center;
+  animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  font-weight: 500;
+  color: #333;
+}
+
+p {
+  color: #444;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+input {
+  width: 85%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  margin-top: 12px;
+}
+
+button {
+  margin-top: 22px;
+  padding: 12px 28px;
+  border-radius: 25px;
+  border: none;
+  background: linear-gradient(135deg, #ff4d6d, #ff758f);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(255,77,109,0.4);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+img {
+  width: 100%;
+  border-radius: 18px;
+  margin-top: 18px;
+  animation: zoomIn 1.4s ease;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.error {
+  color: #c0392b;
+  font-size: 13px;
+  margin-top: 10px;
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="card" id="page1">
+  <h2>What is your girlfriend’s name? ❤️</h2>
+  <input type="text" id="nameInput" placeholder="Type her name">
+  <div class="error" id="error">That’s not correct 🙂 Try again</div>
+  <button onclick="checkName()">Continue</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card" id="page2" style="display:none;">
+  <h2>I’m really sorry 🤍</h2>
+  <p>
+    Sorry… definitely I will come and meet you.<br>
+    I’m extremely sorry.
+  </p>
+  <button onclick="goNext()">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="card" id="page3" style="display:none;">
+  <h2>Always us ❤️</h2>
+  <img src="couple.jpg">
+  <audio id="song" controls>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+/* 🔒 CHANGE THIS TO YOUR NAME */
+const correctName = "MEENA";
+
+function checkName() {
+  const input = document.getElementById("nameInput").value.trim();
+  if (input.toLowerCase() === correctName.toLowerCase()) {
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+  } else {
+    document.getElementById("error").style.display = "block";
+  }
+}
+
+function goNext() {
+  document.getElementById("page2").style.display = "none";
+  document.getElementById("page3").style.display = "block";
+  document.getElementById("song").play();
+}
+
+/* ❤️ MANY FLOATING HEARTS ❤️ */
+for (let i = 0; i < 40; i++) {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDelay = Math.random() * 5 + "s";
+  heart.style.fontSize = (22 + Math.random() * 10) + "px";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
